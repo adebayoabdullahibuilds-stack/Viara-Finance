@@ -8,22 +8,19 @@ describe('App', () => {
     vi.restoreAllMocks()
   })
 
-  it('shows the API healthy state', async () => {
+  it('shows the sign-in page for a signed-out visitor', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn().mockResolvedValue({
-        ok: true,
-        json: () =>
-          Promise.resolve({
-            status: 'ok',
-            service: 'viara-finance-api',
-            timestamp: '2026-12-05T22:51:31+01:00',
-          }),
+        ok: false,
+        status: 401,
+        json: () => Promise.resolve({ error: { message: 'Sign in again.' } }),
       }),
     )
+    window.history.pushState({}, '', '/login')
 
     render(<App />)
 
-    expect(await screen.findByText('API is healthy')).toBeInTheDocument()
+    expect(await screen.findByText('Welcome back')).toBeInTheDocument()
   })
 })

@@ -18,5 +18,4 @@ def clear_refresh_cookie(response):
         settings.REFRESH_COOKIE_NAME,
         path=settings.REFRESH_COOKIE_PATH,
         samesite=settings.REFRESH_COOKIE_SAMESITE,
-        secure=settings.REFRESH_COOKIE_SECURE,
     )

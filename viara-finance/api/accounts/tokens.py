@@ -3,7 +3,7 @@ from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.token_blacklist.models import BlacklistedToken, OutstandingToken
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from .cookies import clear_refresh_cookie, set_refresh_cookie
+from .cookies import set_refresh_cookie
 from .models import User
 
 

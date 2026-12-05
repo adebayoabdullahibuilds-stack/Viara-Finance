@@ -26,7 +26,9 @@ def onboarding(request):
 
     serializer = OnboardingUpdateSerializer(data=request.data, context={"profile": profile})
     if not serializer.is_valid():
-        return error_response("validation_error", "Check the highlighted fields.", serializer.errors)
+        return error_response(
+            "validation_error", "Check the highlighted fields.", serializer.errors
+        )
     profile = serializer.save()
     return Response(onboarding_payload(request.user))
 
@@ -36,30 +38,36 @@ def onboarding(request):
 def profile(request):
     profile = request.user.profile
     if request.method == "GET":
-        return Response({
-            "profile": {
-                "first_name": profile.first_name,
-                "age_band": profile.age_band,
-                "country": profile.country,
-                "employment_statuses": profile.employment_statuses,
-                "income_range": profile.income_range,
-                "pay_frequency": profile.pay_frequency,
-                "base_currency": profile.base_currency,
-                "primary_goal": profile.primary_goal,
-                "onboarding_step": profile.onboarding_step,
-                "onboarding_completed": profile.onboarding_completed_at is not None,
-                "theme": profile.theme,
+        return Response(
+            {
+                "profile": {
+                    "first_name": profile.first_name,
+                    "age_band": profile.age_band,
+                    "country": profile.country,
+                    "employment_statuses": profile.employment_statuses,
+                    "income_range": profile.income_range,
+                    "pay_frequency": profile.pay_frequency,
+                    "base_currency": profile.base_currency,
+                    "primary_goal": profile.primary_goal,
+                    "onboarding_step": profile.onboarding_step,
+                    "onboarding_completed": profile.onboarding_completed_at is not None,
+                    "theme": profile.theme,
+                }
             }
-        })
+        )
 
     serializer = ProfileUpdateSerializer(data=request.data, context={"profile": profile})
     if not serializer.is_valid():
-        return error_response("validation_error", "Check the highlighted fields.", serializer.errors)
+        return error_response(
+            "validation_error", "Check the highlighted fields.", serializer.errors
+        )
     profile = serializer.save()
-    return Response({
-        "profile": {
-            "first_name": profile.first_name,
-            "theme": profile.theme,
-            "onboarding_completed": profile.onboarding_completed_at is not None,
+    return Response(
+        {
+            "profile": {
+                "first_name": profile.first_name,
+                "theme": profile.theme,
+                "onboarding_completed": profile.onboarding_completed_at is not None,
+            }
         }
-    })
+    )

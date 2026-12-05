@@ -33,7 +33,9 @@ def account_data(account):
 
 def user_payload(user):
     profile, _created = Profile.objects.get_or_create(user=user)
-    account = Account.objects.filter(user=user, archived_at__isnull=True).order_by("created_at").first()
+    account = (
+        Account.objects.filter(user=user, archived_at__isnull=True).order_by("created_at").first()
+    )
     return {
         "id": str(user.id),
         "email": user.email,

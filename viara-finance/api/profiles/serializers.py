@@ -148,7 +148,9 @@ class ProfileUpdateSerializer(serializers.Serializer):
 
 
 def _first_account(user):
-    return Account.objects.filter(user=user, archived_at__isnull=True).order_by("created_at").first()
+    return (
+        Account.objects.filter(user=user, archived_at__isnull=True).order_by("created_at").first()
+    )
 
 
 def _save_first_account(user, currency, details):
