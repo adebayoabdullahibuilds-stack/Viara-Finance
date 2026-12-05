@@ -11,7 +11,7 @@ class RegisterSerializer(serializers.Serializer):
         from accounts.models import User
 
         if User.objects.filter(email=value).exists():
-            raise serializers.ValidationError("An account with this email already exists.")
+            raise serializers.ValidationError("Could not create your account. Please try again.")
         return value
 
     def validate_password(self, value):

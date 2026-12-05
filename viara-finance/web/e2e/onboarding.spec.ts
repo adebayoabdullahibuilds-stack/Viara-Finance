@@ -16,6 +16,7 @@ test('new user completes onboarding and resumes after a reload', async ({ page }
 
   await expect(page.getByText('Step 2 of 4')).toBeVisible()
   await page.getByRole('button', { name: 'Student' }).click()
+  console.log('cookies-before-reload', await page.context().cookies())
   await page.reload()
   await expect(page.getByText('Step 2 of 4')).toBeVisible()
   await page.getByRole('button', { name: 'Freelancer' }).click()

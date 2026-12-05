@@ -82,7 +82,7 @@ STATIC_URL = "static/"
 
 CORS_ALLOWED_ORIGINS = env.list(
     "ALLOWED_ORIGINS",
-    default=["http://localhost:5173"],
+    default=["http://localhost:5173", "http://127.0.0.1:5173"],
 )
 CORS_ALLOW_CREDENTIALS = True
 
@@ -114,6 +114,13 @@ REFRESH_COOKIE_NAME = "viara_refresh"
 REFRESH_COOKIE_SECURE = env.bool("REFRESH_COOKIE_SECURE", default=False)
 REFRESH_COOKIE_SAMESITE = env("REFRESH_COOKIE_SAMESITE", default="Lax")
 REFRESH_COOKIE_PATH = "/api/v1/auth"
+FRONTEND_BASE_URL = env("FRONTEND_BASE_URL", default="http://localhost:5173")
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="Viara Finance <no-reply@viara.local>")
+EMAIL_BACKEND = env(
+    "EMAIL_BACKEND",
+    default="django.core.mail.backends.console.EmailBackend",
+)
+PASSWORD_RESET_TIMEOUT = 1800
 
 SPECTACULAR_SETTINGS = {
     "TITLE": "Viara Finance API",

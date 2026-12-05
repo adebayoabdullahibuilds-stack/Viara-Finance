@@ -1,21 +1,28 @@
 import type { Profile } from './AuthContext'
 
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000/api/v1'
+export const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000/api/v1'
 
 export async function authFetch<T>(
   path: string,
   accessToken: string | null,
   options: RequestInit = {},
+  refreshAccessToken?: () => Promise<string | null>,
 ): Promise<T> {
-  const response = await fetch(`${apiBaseUrl}${path}`, {
-    ...options,
-    credentials: 'include',
-    headers: {
-      ...(options.body ? { 'Content-Type': 'application/json' } : {}),
-      ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
-      ...options.headers,
-    },
-  })
+  const send = (token: string | null) =>
+    fetch(`${apiBaseUrl}${path}`, {
+      ...options,
+      credentials: 'include',
+      headers: {
+        ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...options.headers,
+      },
+    })
+  let response = await send(accessToken)
+  if (response.status === 401 && refreshAccessToken) {
+    const refreshedToken = await refreshAccessToken()
+    if (refreshedToken) response = await send(refreshedToken)
+  }
   const data = await response.json().catch(() => ({}))
   if (!response.ok) {
     throw new Error(data.error?.message ?? 'Something went wrong.')

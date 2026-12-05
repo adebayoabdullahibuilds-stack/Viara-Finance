@@ -20,7 +20,7 @@ const employmentStatuses = [
 ] as const
 
 export function Onboarding() {
-  const { accessToken, refreshUser, user } = useAuth()
+  const { accessToken, refreshUser, refreshAccessToken, user } = useAuth()
   const navigate = useNavigate()
   const [step, setStep] = useState(1)
   const [loading, setLoading] = useState(true)
@@ -40,7 +40,7 @@ export function Onboarding() {
 
   useEffect(() => {
     if (!accessToken) return
-    authFetch<OnboardingResponse>('/onboarding/', accessToken)
+    authFetch<OnboardingResponse>('/onboarding/', accessToken, {}, refreshAccessToken)
       .then((data) => {
         setStep(data.step)
         setFirstName(data.profile.first_name)
@@ -111,10 +111,15 @@ export function Onboarding() {
 
     setSaving(true)
     try {
-      const data = await authFetch<OnboardingResponse>('/onboarding/', accessToken, {
-        method: 'PUT',
-        body: JSON.stringify({ step, ...payload }),
-      })
+      const data = await authFetch<OnboardingResponse>(
+        '/onboarding/',
+        accessToken,
+        {
+          method: 'PUT',
+          body: JSON.stringify({ step, ...payload }),
+        },
+        refreshAccessToken,
+      )
       if (step === 4) {
         await refreshUser()
         navigate('/', { replace: true })
