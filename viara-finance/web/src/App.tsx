@@ -1,59 +1,43 @@
-import { useEffect, useState } from 'react'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { AuthProvider } from './auth/AuthContext'
+import { ProtectedRoute } from './auth/ProtectedRoute'
+import { AppShell } from './components/AppShell'
+import { Dashboard } from './pages/Dashboard'
+import { Login } from './pages/Login'
+import { Onboarding } from './pages/Onboarding'
+import { Profile } from './pages/Profile'
+import { Register } from './pages/Register'
+import { Settings } from './pages/Settings'
 
-type HealthResponse = {
-  status: 'ok'
-  service: string
-  timestamp: string
-}
-
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000/api/v1'
-
-function App() {
-  const [health, setHealth] = useState<HealthResponse | null>(null)
-  const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    fetch(`${apiBaseUrl}/health/`)
-      .then((response) => {
-        if (!response.ok) throw new Error(`Health check failed (${response.status})`)
-        return response.json() as Promise<HealthResponse>
-      })
-      .then(setHealth)
-      .catch((reason: unknown) => {
-        setError(reason instanceof Error ? reason.message : 'Health check unavailable')
-      })
-  }, [])
-
+export default function App() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
-      <section className="mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center px-6 text-center">
-        <div className="mb-6 rounded-full border border-border px-4 py-1 text-sm font-medium text-muted-foreground">
-          Foundation status
-        </div>
-        <h1 className="text-4xl font-bold tracking-tight">Viara Finance</h1>
-        <p className="mt-3 max-w-md text-muted-foreground">
-          Your money companion for a clearer, calmer financial life.
-        </p>
-
-        <div className="mt-8 min-h-24 w-full rounded-2xl border border-border bg-card p-6 shadow-sm">
-          {error && (
-            <p role="alert" className="text-destructive">
-              {error}
-            </p>
-          )}
-          {!health && !error && <p className="text-muted-foreground">Checking API...</p>}
-          {health && (
-            <div>
-              <p className="font-semibold text-success">API is healthy</p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {health.service} · {new Date(health.timestamp).toLocaleString()}
-              </p>
-            </div>
-          )}
-        </div>
-      </section>
-    </main>
+    <BrowserRouter>
+      <AuthProvider>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route
+            element={
+              <ProtectedRoute>
+                <AppShell />
+              </ProtectedRoute>
+            }
+          >
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/settings" element={<Settings />} />
+          </Route>
+          <Route
+            path="/onboarding"
+            element={
+              <ProtectedRoute requireOnboarding>
+                <Onboarding />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AuthProvider>
+    </BrowserRouter>
   )
 }
-
-export default App

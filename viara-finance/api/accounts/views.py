@@ -1,0 +1,123 @@
+from django.contrib.auth import authenticate
+from django.contrib.auth.tokens import default_token_generator
+from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
+from rest_framework import status
+from rest_framework.decorators import api_view, permission_classes, throttle_classes
+from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.response import Response
+from rest_framework_simplejwt.exceptions import TokenError
+
+from profiles.presenters import user_payload
+
+from .models import User
+from .serializers import (
+    LoginSerializer,
+    PasswordResetConfirmSerializer,
+    PasswordResetRequestSerializer,
+    RegisterSerializer,
+)
+from .throttles import AuthRateThrottle
+from .cookies import clear_refresh_cookie
+from .tokens import blacklist_refresh, issue_session, user_from_refresh
+
+
+def error_response(code, message, fields=None, status_code=status.HTTP_400_BAD_REQUEST):
+    return Response(
+        {"error": {"code": code, "message": message, "fields": fields or {}}},
+        status=status_code,
+    )
+
+
+@api_view(["POST"])
+@permission_classes([AllowAny])
+@throttle_classes([AuthRateThrottle])
+def register(request):
+    serializer = RegisterSerializer(data=request.data)
+    if not serializer.is_valid():
+        return error_response("validation_error", "Check the highlighted fields.", serializer.errors)
+    user = User.objects.create_user(
+        email=serializer.validated_data["email"],
+        password=serializer.validated_data["password"],
+    )
+    response = Response({"access": "", "user": user_payload(user)}, status=status.HTTP_201_CREATED)
+    response.data["access"] = issue_session(user, response)
+    return response
+
+
+@api_view(["POST"])
+@permission_classes([AllowAny])
+@throttle_classes([AuthRateThrottle])
+def login(request):
+    serializer = LoginSerializer(data=request.data)
+    if not serializer.is_valid():
+        return error_response("validation_error", "Check the highlighted fields.", serializer.errors)
+    user = authenticate(
+        request,
+        username=serializer.validated_data["email"].strip().lower(),
+        password=serializer.validated_data["password"],
+    )
+    if user is None:
+        return error_response("invalid_credentials", "Email or password is incorrect.", status_code=status.HTTP_401_UNAUTHORIZED)
+    response = Response({"access": "", "user": user_payload(user)})
+    response.data["access"] = issue_session(user, response)
+    return response
+
+
+@api_view(["POST"])
+@permission_classes([AllowAny])
+@throttle_classes([AuthRateThrottle])
+def refresh(request):
+    raw_token = request.COOKIES.get("viara_refresh")
+    if not raw_token:
+        return error_response("refresh_required", "Sign in again.", status_code=status.HTTP_401_UNAUTHORIZED)
+    try:
+        user = user_from_refresh(raw_token)
+    except (TokenError, User.DoesNotExist):
+        return error_response("invalid_refresh", "Sign in again.", status_code=status.HTTP_401_UNAUTHORIZED)
+    response = Response({"access": ""})
+    response.data["access"] = issue_session(user, response)
+    return response
+
+
+@api_view(["POST"])
+@permission_classes([AllowAny])
+@throttle_classes([AuthRateThrottle])
+def logout(request):
+    raw_token = request.COOKIES.get("viara_refresh")
+    blacklist_refresh(raw_token)
+    response = Response({"success": True})
+    clear_refresh_cookie(response)
+    return response
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def me(request):
+    return Response({"user": user_payload(request.user)})
+
+
+@api_view(["POST"])
+@permission_classes([AllowAny])
+@throttle_classes([AuthRateThrottle])
+def password_reset_request(request):
+    PasswordResetRequestSerializer(data=request.data).is_valid(raise_exception=False)
+    return Response({"success": True})
+
+
+@api_view(["POST"])
+@permission_classes([AllowAny])
+@throttle_classes([AuthRateThrottle])
+def password_reset_confirm(request):
+    serializer = PasswordResetConfirmSerializer(data=request.data)
+    if not serializer.is_valid():
+        return error_response("validation_error", "Check the highlighted fields.", serializer.errors)
+    try:
+        user_id = urlsafe_base64_decode(serializer.validated_data["uid"]).decode()
+        user = User.objects.get(pk=user_id)
+    except (ValueError, TypeError, OverflowError, User.DoesNotExist):
+        return error_response("invalid_reset", "This reset link is invalid or has expired.")
+    if not default_token_generator.check_token(user, serializer.validated_data["token"]):
+        return error_response("invalid_reset", "This reset link is invalid or has expired.")
+    user.set_password(serializer.validated_data["password"])
+    user.save(update_fields=["password"])
+    return Response({"success": True})
