@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+db.sqlite3
+viara-finance/api/schema.yml
+viara-finance/web/node_modules/
+viara-finance/web/dist/
+viara-finance/web/playwright-report/
+viara-finance/web/test-results/
+viara-finance/web/blob-report/
+.env
+.DS_Store
