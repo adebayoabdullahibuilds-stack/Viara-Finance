@@ -3,7 +3,7 @@ import path from 'node:path'
 
 const root = process.cwd()
 const allowed = new Set(['src/index.css'])
-const extensions = new Set(['.css', '.tsx', '.ts', '.html', '.jsx', '.js'])
+const extensions = new Set(['.css', '.tsx', '.ts', '.html', '.jsx', '.js', '.svg', '.webmanifest'])
 const violations = []
 
 async function walk(directory) {
