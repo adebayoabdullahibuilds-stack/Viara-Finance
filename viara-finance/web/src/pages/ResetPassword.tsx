@@ -34,7 +34,7 @@ export function ResetPassword() {
   return (
     <main className="auth-page">
       <section className="auth-card">
-        <div className="brand-mark">V</div>
+        <img className="brand-mark" src="/brand/viara-monogram.svg" alt="" />
         <h1>Choose a new password</h1>
         <form onSubmit={onSubmit} noValidate>
           <label htmlFor="new-password">New password</label>

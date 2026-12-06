@@ -31,7 +31,7 @@ export function Login() {
   return (
     <main className="auth-page">
       <section className="auth-card">
-        <div className="brand-mark">V</div>
+        <img className="brand-mark" src="/brand/viara-monogram.svg" alt="" />
         <h1>Welcome back</h1>
         <p className="muted">Sign in to keep track of your money.</p>
         {authNotice && <p className="form-error" role="status">{authNotice}</p>}

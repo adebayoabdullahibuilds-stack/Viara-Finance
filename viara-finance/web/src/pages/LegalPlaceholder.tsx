@@ -6,7 +6,7 @@ export function LegalPlaceholder({ page }: { page: 'privacy' | 'terms' }) {
   return (
     <main className="legal-placeholder">
       <a className="wordmark" href="/">
-        <span className="brand-mark" aria-hidden="true">V</span>
+        <img className="brand-mark" src="/brand/viara-monogram.svg" alt="" aria-hidden="true" />
         <span>Viara Finance</span>
       </a>
       <h1>{content.heading}</h1>

@@ -129,7 +129,7 @@ export function LandingBelowFold() {
       <footer className="landing-footer">
         <div className="landing-container footer-inner">
           <a className="footer-brand" href="/" aria-label="Viara Finance home">
-            <span className="brand-mark" aria-hidden="true">V</span>
+            <img className="brand-mark" src="/brand/viara-monogram.svg" alt="" aria-hidden="true" />
             <span>Viara Finance</span>
           </a>
           <p>{footer.note}</p>

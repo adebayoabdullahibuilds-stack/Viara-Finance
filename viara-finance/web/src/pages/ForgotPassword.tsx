@@ -31,7 +31,7 @@ export function ForgotPassword() {
   return (
     <main className="auth-page">
       <section className="auth-card">
-        <div className="brand-mark">V</div>
+        <img className="brand-mark" src="/brand/viara-monogram.svg" alt="" />
         <h1>Reset your password</h1>
         <p className="muted">We’ll send a reset link if an account matches your email.</p>
         <form onSubmit={onSubmit} noValidate>

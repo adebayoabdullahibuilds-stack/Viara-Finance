@@ -32,7 +32,7 @@ export function Register() {
   return (
     <main className="auth-page">
       <section className="auth-card">
-        <div className="brand-mark">V</div>
+        <img className="brand-mark" src="/brand/viara-monogram.svg" alt="" />
         <h1>Create your account</h1>
         <p className="muted">Start with one calm view of your money.</p>
         {authNotice && <p className="form-error" role="status">{authNotice}</p>}

@@ -34,7 +34,7 @@ export function AppShell() {
   return (
     <div className="app-shell">
       <aside className="sidebar">
-        <div className="brand"><span className="brand-mark">V</span><strong>Viara</strong></div>
+        <div className="brand"><img className="brand-mark" src="/brand/viara-monogram.svg" alt="" /><strong>Viara</strong></div>
         <nav>
           <NavLink to="/dashboard" end>Dashboard</NavLink>
           <span>Accounts</span>

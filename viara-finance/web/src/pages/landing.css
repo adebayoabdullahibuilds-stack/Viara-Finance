@@ -42,6 +42,7 @@
 .landing-page .brand-mark {
   width: 36px;
   height: 36px;
+  object-fit: cover;
   border-radius: 12px;
   background: var(--brand-gradient);
   color: var(--brand-gradient-foreground);

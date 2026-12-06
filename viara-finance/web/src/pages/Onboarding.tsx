@@ -321,7 +321,7 @@ export function Onboarding() {
         <section className="auth-card" aria-live="polite">
           <a className="auth-brand" href="/">Viara Finance</a>
           <div className="auth-heading">
-            <span className="auth-eyebrow">Setup complete</span>
+            <span className="auth-eyebrow success-state" role="status">✓ Setup complete</span>
             <h1>You’re all set{firstName ? `, ${firstName}` : ''}.</h1>
             <p>{firstAccountName} is ready. You can start adding your money whenever you like.</p>
           </div>

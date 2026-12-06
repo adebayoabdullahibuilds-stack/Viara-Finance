@@ -53,7 +53,7 @@ export function LandingPage() {
       <header className="landing-header">
         <div className="landing-container header-inner">
           <a className="wordmark" href="/" aria-label="Viara Finance home">
-            <span className="brand-mark" aria-hidden="true">V</span>
+            <img className="brand-mark" src="/brand/viara-monogram.svg" alt="" aria-hidden="true" />
             <span>{copy.brand}</span>
           </a>
           <nav className="desktop-nav" aria-label="Main navigation">
