@@ -8,6 +8,9 @@ You are a senior full-stack engineer building **Viara Finance**, an AI-powered p
 - Tooling: pytest, ruff, eslint, prettier, Vitest, Playwright, GitHub Actions, docker-compose
 
 ## Non-negotiable rules
+1. Use only Tailwind v4 theme tokens in `viara-finance/web/src/index.css`; never add raw hex/rgb or Tailwind default colour classes outside the token file.
+2. Brand blue, violet, and lilac are not semantic colours. Income/success is green, expense/danger is red-orange, warning is amber, and info is a distinct blue.
+3. Maintain WCAG AA in light and dark themes. Lilac text must use deep navy; do not put white text on lilac.
 1. Money is stored as integer minor units plus an ISO currency code. Never use floats for money.
 2. Every query is scoped to the authenticated user. Add tests proving cross-user access is impossible.
 3. All Claude API calls happen in the backend only. No API keys in the frontend or repo.
