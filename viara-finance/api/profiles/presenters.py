@@ -1,3 +1,4 @@
+from core.constants import COUNTRIES, age_policy_message, allowed_age_bands
 from ledger.models import Account
 
 from .models import Profile
@@ -51,4 +52,7 @@ def onboarding_payload(user):
         "completed": body["profile"]["onboarding_completed"],
         "profile": body["profile"],
         "account": body["account"],
+        "allowed_age_bands": allowed_age_bands(),
+        "allowed_countries": COUNTRIES,
+        "age_policy_message": age_policy_message(),
     }

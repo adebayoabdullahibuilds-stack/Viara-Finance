@@ -16,13 +16,13 @@ export function Login() {
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<z.infer<typeof schema>>()
 
   if (loading) return <main className="page-state">Loading...</main>
-  if (user) return <Navigate to={user.profile.onboarding_completed ? '/' : '/onboarding'} replace />
+  if (user) return <Navigate to={user.profile.onboarding_completed ? '/dashboard' : '/onboarding'} replace />
 
   const onSubmit = handleSubmit(async (values) => {
     setError('')
     try {
       const nextUser = await login(values.email.trim(), values.password)
-      navigate(nextUser.profile.onboarding_completed ? '/' : '/onboarding', { replace: true })
+      navigate(nextUser.profile.onboarding_completed ? '/dashboard' : '/onboarding', { replace: true })
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : 'Could not sign in.')
     }

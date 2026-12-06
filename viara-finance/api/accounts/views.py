@@ -1,14 +1,13 @@
 import logging
 import smtplib
 
+from django.conf import settings
 from django.contrib.auth import authenticate
 from django.contrib.auth.tokens import default_token_generator
-from django.db import IntegrityError, transaction
-from django.conf import settings
 from django.core.mail import send_mail
-from django.utils.http import urlsafe_base64_encode
+from django.db import IntegrityError, transaction
 from django.utils.encoding import force_bytes
-from django.utils.http import urlsafe_base64_decode
+from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes, throttle_classes
 from rest_framework.permissions import AllowAny, IsAuthenticated

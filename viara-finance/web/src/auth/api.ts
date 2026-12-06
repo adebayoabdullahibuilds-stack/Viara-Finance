@@ -1,6 +1,7 @@
 import type { Profile } from './AuthContext'
 
-export const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000/api/v1'
+export const apiBaseUrl =
+  import.meta.env.VITE_API_BASE_URL ?? `http://${window.location.hostname}:8000/api/v1`
 
 export async function authFetch<T>(
   path: string,
@@ -34,6 +35,9 @@ export type OnboardingResponse = {
   step: number
   completed: boolean
   profile: Profile
+  allowed_age_bands: string[]
+  allowed_countries: string[]
+  age_policy_message: string
   account: {
     id: string
     name: string

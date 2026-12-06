@@ -17,7 +17,7 @@ export function ProtectedRoute({
     return <Navigate to="/onboarding" replace />
   }
   if (requireOnboarding && user.profile.onboarding_completed) {
-    return <Navigate to="/" replace />
+    return <Navigate to="/dashboard" replace />
   }
   return children
 }

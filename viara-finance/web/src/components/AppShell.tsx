@@ -36,7 +36,7 @@ export function AppShell() {
       <aside className="sidebar">
         <div className="brand"><span className="brand-mark">V</span><strong>Viara</strong></div>
         <nav>
-          <NavLink to="/" end>Dashboard</NavLink>
+          <NavLink to="/dashboard" end>Dashboard</NavLink>
           <span>Accounts</span>
           <span>Transactions</span>
           <span>Budgets</span>
@@ -64,7 +64,7 @@ export function AppShell() {
         <Outlet />
       </main>
       <nav className="bottom-nav">
-        <NavLink to="/" end>Dashboard</NavLink>
+        <NavLink to="/dashboard" end>Dashboard</NavLink>
         <span>Accounts</span>
         <span>Transactions</span>
         <NavLink to="/profile">Profile</NavLink>

@@ -1,6 +1,20 @@
+from django.conf import settings
+
 CURRENCIES = ["NGN", "USD", "GBP", "EUR", "GHS", "KES", "ZAR"]
 
 AGE_BANDS = ["16-17", "18-24", "25-30", "31+"]
+
+
+def allowed_age_bands():
+    if settings.ALLOW_UNDER_18_ONBOARDING:
+        return AGE_BANDS
+    return AGE_BANDS[1:]
+
+
+def age_policy_message():
+    if settings.ALLOW_UNDER_18_ONBOARDING:
+        return ""
+    return "For now, setup is available to people aged 18 and up."
 
 EMPLOYMENT_STATUSES = [
     "student",

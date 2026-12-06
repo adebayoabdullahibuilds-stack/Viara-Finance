@@ -4,6 +4,8 @@ import { ProtectedRoute } from './auth/ProtectedRoute'
 import { AppShell } from './components/AppShell'
 import { Dashboard } from './pages/Dashboard'
 import { ForgotPassword } from './pages/ForgotPassword'
+import { LandingPage } from './pages/LandingPage'
+import { LegalPlaceholder } from './pages/LegalPlaceholder'
 import { Login } from './pages/Login'
 import { Onboarding } from './pages/Onboarding'
 import { Profile } from './pages/Profile'
@@ -16,10 +18,13 @@ export default function App() {
     <BrowserRouter>
       <AuthProvider>
         <Routes>
+          <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/reset-password/:uid/:token" element={<ResetPassword />} />
+          <Route path="/privacy" element={<LegalPlaceholder page="privacy" />} />
+          <Route path="/terms" element={<LegalPlaceholder page="terms" />} />
           <Route
             element={
               <ProtectedRoute>
@@ -27,7 +32,7 @@ export default function App() {
               </ProtectedRoute>
             }
           >
-            <Route path="/" element={<Dashboard />} />
+            <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/settings" element={<Settings />} />
           </Route>

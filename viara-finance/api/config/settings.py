@@ -9,7 +9,7 @@ env = environ.Env(
 )
 environ.Env.read_env(BASE_DIR / ".env")
 
-SECRET_KEY = env("DJANGO_SECRET_KEY", default="development-only-secret-key")
+SECRET_KEY = env("DJANGO_SECRET_KEY", default="development-only-secret-key-change-me")
 DEBUG = env("DJANGO_DEBUG")
 ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS", default=["localhost", "127.0.0.1"])
 
@@ -114,6 +114,7 @@ REFRESH_COOKIE_NAME = "viara_refresh"
 REFRESH_COOKIE_SECURE = env.bool("REFRESH_COOKIE_SECURE", default=False)
 REFRESH_COOKIE_SAMESITE = env("REFRESH_COOKIE_SAMESITE", default="Lax")
 REFRESH_COOKIE_PATH = "/api/v1/auth"
+ALLOW_UNDER_18_ONBOARDING = env.bool("ALLOW_UNDER_18_ONBOARDING", default=False)
 FRONTEND_BASE_URL = env("FRONTEND_BASE_URL", default="http://localhost:5173")
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="Viara Finance <no-reply@viara.local>")
 EMAIL_BACKEND = env(

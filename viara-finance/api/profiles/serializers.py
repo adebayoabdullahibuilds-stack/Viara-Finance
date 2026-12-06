@@ -4,7 +4,6 @@ from rest_framework import serializers
 
 from core.constants import (
     ACCOUNT_TYPES,
-    AGE_BANDS,
     COUNTRIES,
     CURRENCIES,
     EMPLOYMENT_STATUSES,
@@ -12,6 +11,8 @@ from core.constants import (
     PAY_FREQUENCIES,
     PRIMARY_GOALS,
     THEMES,
+    allowed_age_bands,
+    age_policy_message,
 )
 from ledger.models import Account
 
@@ -27,11 +28,18 @@ def clean_name(value, empty_message):
 
 class Step1Serializer(serializers.Serializer):
     first_name = serializers.CharField(max_length=80)
-    age_band = serializers.ChoiceField(choices=AGE_BANDS)
+    age_band = serializers.CharField(max_length=8)
     country = serializers.ChoiceField(choices=COUNTRIES)
 
     def validate_first_name(self, value):
         return clean_name(value, "Enter your first name.")
+
+    def validate_age_band(self, value):
+        if value not in allowed_age_bands():
+            raise serializers.ValidationError(
+                age_policy_message() or "Choose an available age range."
+            )
+        return value
 
 
 class Step2Serializer(serializers.Serializer):
@@ -60,6 +68,7 @@ class Step4Serializer(serializers.Serializer):
     primary_goal = serializers.ChoiceField(choices=PRIMARY_GOALS)
     account_name = serializers.CharField(max_length=80)
     account_type = serializers.ChoiceField(choices=ACCOUNT_TYPES)
+    account_currency = serializers.ChoiceField(choices=CURRENCIES, required=False)
     opening_balance_minor = serializers.IntegerField(min_value=0, required=False, default=0)
 
     def validate_account_name(self, value):
@@ -90,6 +99,8 @@ class OnboardingUpdateSerializer(serializers.Serializer):
         nested = self.STEP_SERIALIZERS[step](data=self.initial_data)
         nested.is_valid(raise_exception=True)
         attrs["details"] = nested.validated_data
+        if step == 4:
+            attrs["details"].setdefault("account_currency", profile.base_currency)
         return attrs
 
     def save(self):
@@ -114,7 +125,7 @@ class OnboardingUpdateSerializer(serializers.Serializer):
                     account.save(update_fields=["currency", "updated_at"])
             elif step == 4:
                 profile.primary_goal = details["primary_goal"]
-                _save_first_account(user, profile.base_currency, details)
+                _save_first_account(user, details["account_currency"], details)
                 if profile.onboarding_completed_at is None:
                     profile.onboarding_completed_at = timezone.now()
                 profile.onboarding_step = 5

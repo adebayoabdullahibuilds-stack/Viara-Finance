@@ -27,7 +27,7 @@ export function Register() {
   })
 
   if (loading) return <main className="page-state">Loading...</main>
-  if (user) return <Navigate to={user.profile.onboarding_completed ? '/' : '/onboarding'} replace />
+  if (user) return <Navigate to={user.profile.onboarding_completed ? '/dashboard' : '/onboarding'} replace />
 
   return (
     <main className="auth-page">

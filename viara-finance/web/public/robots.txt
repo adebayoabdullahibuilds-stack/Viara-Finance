@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://TODO-SET-PUBLIC-DOMAIN/sitemap.xml

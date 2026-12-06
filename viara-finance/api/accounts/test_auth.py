@@ -1,10 +1,9 @@
 from django.contrib.auth.tokens import default_token_generator
-from django.core.cache import cache
 from django.core import mail
-from django.test import override_settings
-from django.utils.http import urlsafe_base64_encode
+from django.core.cache import cache
+from django.test import TestCase, override_settings
 from django.utils.encoding import force_bytes
-from django.test import TestCase
+from django.utils.http import urlsafe_base64_encode
 from rest_framework.test import APIClient
 from rest_framework_simplejwt.token_blacklist.models import BlacklistedToken, OutstandingToken
 
@@ -44,15 +43,19 @@ class AuthFlowTests(TestCase):
         self.assertTrue(user.profile.onboarding_step >= 1)
 
     def test_logout_clears_refresh_cookie(self):
-        self.client.post(
+        register = self.client.post(
             "/api/v1/auth/register/",
             {"email": "ada@example.com", "password": "StrongPass123!"},
             format="json",
         )
+        refresh_token = register.cookies["viara_refresh"].value
         response = self.client.post("/api/v1/auth/logout/", {}, format="json")
         self.assertEqual(response.status_code, 200)
         self.assertIn("viara_refresh", response.cookies)
         self.assertEqual(response.cookies["viara_refresh"].value, "")
+        self.client.cookies["viara_refresh"] = refresh_token
+        refresh_response = self.client.post("/api/v1/auth/refresh/", {}, format="json")
+        self.assertEqual(refresh_response.status_code, 401)
 
     def test_duplicate_registration_does_not_disclose_email_status(self):
         User.objects.create_user(email="ada@example.com", password="StrongPass123!")
